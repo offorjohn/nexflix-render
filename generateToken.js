@@ -4,7 +4,6 @@ export const generateTokenAndSetCookie = (userId, res) => {
   // Ensure JWT_SECRET is loaded from the environment
   const JWT_SECRET = process.env.JWT_SECRET;
   const NODE_ENV = process.env.NODE_ENV || "development";
-  const DATABASE_URL = process.env.DATABASE_URL || "development";
 
   if (!JWT_SECRET) {
     throw new Error("JWT_SECRET is not defined in the .env file.");
