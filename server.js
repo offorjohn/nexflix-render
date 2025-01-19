@@ -1,30 +1,21 @@
 import express from "express";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
-import authRoutes from "./auth.route.js"; // Adjust path as necessary
 
-dotenv.config(); // Load .env file variables
+import {ENV_VARS} from 
+import authRoutes from "./auth.route.js"; // Adjust path as necessary
+import {connectDB} from "./db.js";
 
 const app = express();
 
 // Fetch environment variables
-const PORT = process.env.PORT || 3000; // Default to 3000 if PORT is not set
-const DATABASE_URL = process.env.DATABASE_URL || "mongodb+srv://your_default_url"; // Your MongoDB URL from .env
-
-// Connect to MongoDB
-mongoose
-  .connect(DATABASE_URL, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => {
-    console.log("Successfully connected to MongoDB");
-  })
-  .catch((err) => {
-    console.error("Error connecting to MongoDB:", err.message);
-  });
-
+const PORT = ENV_VARS.PORT;
 // Use authRoutes for the /api/v1/auth path
 app.use("/api/v1/auth", authRoutes);
 
 // Start server
 app.listen(PORT, () => {
+  
   console.log(`Server started at http://localhost:${PORT}`);
+  connectDB();
 });
