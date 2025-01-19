@@ -1,15 +1,17 @@
+const express = require("express");
 
-export  async function signup(req, res) {
-  res.send("Signup route");
-}
-
-export async function login(req, res) {
-  res.send('Logi')
-}
-
+const router = express.Router();
 
 router.get("/signup", (req, res) => {
   res.send("Signup route!");
+});
+
+router.get("/login", (req, res) => {
+  res.send("Login route");
+});
+
+router.get("/logout", (req, res) => {
+  res.send("Logout route!");
 });
 
 module.exports = router;
