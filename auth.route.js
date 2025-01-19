@@ -2,16 +2,12 @@ const express = require("express");
 
 const router = express.Router();
 
-router.get("/signup", (req, res) => {
-  res.send("Signup route!");
-});
+const { login, logout, signup } = require('./auth.controller.js');  // Correctly import the controller functions
 
-router.get("/login", (req, res) => {
-  res.send("Login route");
-});
+router.get("/signup",signup);
 
-router.get("/logout", (req, res) => {
-  res.send("Logout route!");
-});
+router.get("/login", login);
+
+router.get("/logout",logout);
 
 module.exports = router;
