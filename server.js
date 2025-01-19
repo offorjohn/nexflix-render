@@ -13,14 +13,18 @@ const app = express();
 const PORT = process.env.PORT || 3000; // Default to 3000 if PORT is not set
 const DATABASE_URL = process.env.DATABASE_URL
 
-// Middleware
-app.use(cors({ 
-  origin: "https://sprinkle-ionian-sodalite.glitch.me/", // Replace with your frontend domain
-  credentials: true, // Allow cookies to be sent
-}));
 
 
-app.use(cors); // Enable CORS for the whole application
+// CORS configuration
+const corsOptions = {
+
+  origin: "*",  // Allow all origins (for development purposes)", // Replace with your frontend domain or localhost for dev
+  credentials: true, // Allow cookies to be sent with requests
+  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allow only specific HTTP methods
+};
+
+app.use(cors(corsOptions)); // Enable CORS for the whole application
+
 
 
 
