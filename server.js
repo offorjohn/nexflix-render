@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 3001;
 
 
 app.get("/", (req, res) => {
-  res.send("Server is running!");
+  res.send("Server is running yes!");
 });
 
 app.listen(PORT, () => {

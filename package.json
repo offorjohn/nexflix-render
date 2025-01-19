@@ -2,7 +2,7 @@
   "name": "app",
   "version": "1.0.0",
   "description": "This project includes a Node.js server script and a web page that connects to it. The front-end page presents a form the visitor can use to submit a color name, sending the submitted value to the back-end API running on the server. The server returns info to the page that allows it to update the display with the chosen color. 🎨",
-  "main": "server.js",
+  "main": "/server.js",
   "dependencies": {
     "axios": "^1.7.9",
     "bcryptjs": "^2.4.3",
