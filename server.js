@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import authRoutes from "./auth.route.js"; // Adjust path as necessary
@@ -11,6 +12,12 @@ const app = express();
 // Fetch environment variables
 const PORT = process.env.PORT || 3000; // Default to 3000 if PORT is not set
 const DATABASE_URL = process.env.DATABASE_URL
+
+// Middleware
+app.use(cors({ 
+  origin: "https://sprinkle-ionian-sodalite.glitch.me/", // Replace with your frontend domain
+  credentials: true, // Allow cookies to be sent
+}));
 
 
 
