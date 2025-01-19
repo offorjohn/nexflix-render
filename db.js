@@ -1,5 +1,5 @@
 // db.js
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 // Accessing environment variables directly
 const DATABASE_URL = process.env.DATABASE_URL;

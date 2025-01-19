@@ -1,13 +1,10 @@
-const express = require("express");
+import express from "express";
+import { signup, login, logout } from './auth.controller.js'; // Correctly import the controller functions
 
 const router = express.Router();
 
-const { login, logout, signup } = require('./auth.controller.js');  // Correctly import the controller functions
-
-router.get("/signup",signup);
-
+router.get("/signup", signup);
 router.get("/login", login);
+router.get("/logout", logout);
 
-router.get("/logout",logout);
-
-module.exports = router;
+export default router; // Export the router
