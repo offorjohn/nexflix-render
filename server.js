@@ -13,6 +13,10 @@ const PORT = process.env.PORT || 3000; // Default to 3000 if PORT is not set
 const DATABASE_URL = process.env.DATABASE_URL
 
 
+
+app.use(express.json()); // will allow us to parse req.body
+
+
 // Use authRoutes for the /api/v1/auth path
 app.use("/api/v1/auth", authRoutes);
 
