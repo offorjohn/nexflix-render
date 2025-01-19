@@ -24,7 +24,7 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions)); // Enable CORS for the whole application
-
+ 
 
 
 
