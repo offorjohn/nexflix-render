@@ -7,7 +7,9 @@ const authRoutes = require("./auth.route.js"); // Adjust path as necessary
 
 const app = express();
 
-const connectDB = require("./connectDB"); // Adjust path as needed
+const db = require("./db.js"); // Import db.js (adjust path if needed)
+
+
 
 // Fetch environment variables
 const PORT = process.env.PORT || 3000; // Default to 3000 if PORT is not set
@@ -22,4 +24,6 @@ app.use("/api/v1/auth", authRoutes);
 // Start server
 app.listen(PORT, () => {
   console.log(`Server started at http://localhost:${PORT}`);
+ db(); // Calling the function from db.js to connect to MongoDB
+
 });
