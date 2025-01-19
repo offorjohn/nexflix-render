@@ -1,4 +1,5 @@
 import { User } from "./user.model.js";
+import bcryptjs from "bcryptjs";
 
 // Define your controller functions
  export async function signup(req, res) {
@@ -38,11 +39,12 @@ import { User } from "./user.model.js";
 
  		const newUser = new User({
 			email,
-			password,
+			password: hashedPassword,
 			username,
  			image,
  		});
 
+ 		generateTokenAndSetCookie(newUser._id, res);
  		await newUser.save();
 
  		res.status(201).json({
