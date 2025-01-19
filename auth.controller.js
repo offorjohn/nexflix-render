@@ -93,7 +93,6 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
  		console.log("Error in login controller", error.message);
  		res.status(500).json({ success: false, message: "Internal server error" });
  	} }
-
  export async function logout(req, res) {
 	try {
  		res.clearCookie("jwt-netflix");
