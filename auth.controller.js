@@ -74,6 +74,8 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
 		if (!user) {
 			return res.status(404).json({ success: false, message: "Invalid credentials" });
 		}
+    
+    req.user = user;
 
 		const isPasswordCorrect = await bcryptjs.compare(password, user.password);
 
@@ -81,7 +83,7 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
 			return res.status(400).json({ success: false, message: "Invalid credentials" });
 	}
  		generateTokenAndSetCookie(user._id, res);
-      req.user  = user;
+      
 		res.status(200).json({
  			success: true,
  			user: {
