@@ -7,4 +7,6 @@ router.post("/signup", signup);
 router.post("/login", login);
 router.post("/logout", logout);
 
+router.get("/authCheck",  authCheck);
+
 export default router; // Export the router
