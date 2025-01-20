@@ -99,14 +99,23 @@ export async function searchTv(req, res) {
 }
 
 export async function getSearchHistory(req, res) {
-	try {
-		// Return the search history of the user
-		res.status(200).json({ success: true, content: req.user.searchHistory || [] });
-	} catch (error) {
-		console.error("Error in getSearchHistory:", error.message);
-		res.status(500).json({ success: false, message: "Internal Server Error" });
-	}
+  try {
+    if (!req.user || !req.user.userId) {
+      return res.status(401).json({ success: false, message: "User not authenticated" });
+    }
+
+    const user = await User.findById(req.user.userId);  // Fetch user from DB based on userId
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    res.status(200).json({ success: true, content: user.searchHistory || [] });
+  } catch (error) {
+    console.error("Error in getSearchHistory:", error.message);
+    res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
 }
+
 
 export async function removeItemFromSearchHistory(req, res) {
 	let { id } = req.params;
