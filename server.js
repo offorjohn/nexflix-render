@@ -1,4 +1,5 @@
 import express from "express";
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
@@ -31,6 +32,7 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions)); // Enable CORS for the whole application
+app.use(cookieParser());
  
 
 
@@ -43,7 +45,7 @@ app.use(express.json()); // will allow us to parse req.body
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/movie", movieRoutes);
 app.use("/api/v1/tv", tvRoutes);
-app.use("/api/v1/tv", searchRoutes);
+app.use("/api/v1/search", searchRoutes);
 
 // Start server
 app.listen(PORT, () => {
