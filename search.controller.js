@@ -91,13 +91,32 @@ export async function searchTv(req, res) {
 	}
 }
 
+async function addToSearchHistory(userId, searchItem) {
+	try {
+		await User.findByIdAndUpdate(userId, {
+			$push: {
+				searchHistory: {
+					...searchItem,
+					createdAt: new Date(),
+				},
+			},
+		});
+	} catch (error) {
+		console.error("Error updating search history:", error.message);
+		throw new Error("Failed to update search history");
+	}
+}
+
+
 export async function getSearchHistory(req, res) {
 	try {
-		res.status(200).json({ success: true, content: req.user.searchHistory });
+		res.status(200).json({ success: true, content: req.user.searchHistory || [] });
 	} catch (error) {
+		console.error("Error in getSearchHistory:", error.message);
 		res.status(500).json({ success: false, message: "Internal Server Error" });
 	}
 }
+
 
 export async function removeItemFromSearchHistory(req, res) {
 	let { id } = req.params;
