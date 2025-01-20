@@ -1,5 +1,5 @@
 import express from "express";
-import cookieparser from "cookie-parser";
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
@@ -38,6 +38,7 @@ app.use(cors(corsOptions)); // Enable CORS for the whole application
 
 
 app.use(express.json()); // will allow us to parse req.body
+app.use(cookieParser());
 
 
 // Use authRoutes for the /api/v1/auth path

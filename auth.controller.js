@@ -41,7 +41,7 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
 
  		const newUser = new User({
 			email,
-			password,
+		password: hashedPassword,
 			username,
  			image,
  		});
