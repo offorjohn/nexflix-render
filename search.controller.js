@@ -1,23 +1,6 @@
 import { User } from "./user.model.js";
 import { fetchFromTMDB } from "./tmdb.service.js";
 
-async function addToSearchHistory(userId, searchItem) {
-	try {
-		// Push the search item to the user's search history
-		await User.findByIdAndUpdate(userId, {
-			$push: {
-				searchHistory: {
-					...searchItem,
-					createdAt: new Date(),
-				},
-			},
-		});
-	} catch (error) {
-		console.error("Error updating search history:", error.message);
-		throw new Error("Failed to update search history");
-	}
-}
-
 export async function searchPerson(req, res) {
 	const { query } = req.params;
 	try {
@@ -29,12 +12,16 @@ export async function searchPerson(req, res) {
 			return res.status(404).send(null);
 		}
 
-		// Add the search item to the search history
-		await addToSearchHistory(req.user, {
-			id: response.results[0].id,
-			image: response.results[0].profile_path,
-			title: response.results[0].name,
-			searchType: "person",
+		await User.findByIdAndUpdate(req.user._id, {
+			$push: {
+				searchHistory: {
+					id: response.results[0].id,
+					image: response.results[0].profile_path,
+					title: response.results[0].name,
+					searchType: "person",
+					createdAt: new Date(),
+				},
+			},
 		});
 
 		res.status(200).json({ success: true, content: response.results });
@@ -56,14 +43,17 @@ export async function searchMovie(req, res) {
 			return res.status(404).send(null);
 		}
 
-		// Add the search item to the search history
-		await addToSearchHistory(req.user, {
-			id: response.results[0].id,
-			image: response.results[0].poster_path,
-			title: response.results[0].title,
-			searchType: "movie",
+		await User.findByIdAndUpdate(req.user._id, {
+			$push: {
+				searchHistory: {
+					id: response.results[0].id,
+					image: response.results[0].poster_path,
+					title: response.results[0].title,
+					searchType: "movie",
+					createdAt: new Date(),
+				},
+			},
 		});
-
 		res.status(200).json({ success: true, content: response.results });
 	} catch (error) {
 		console.log("Error in searchMovie controller: ", error.message);
@@ -83,14 +73,17 @@ export async function searchTv(req, res) {
 			return res.status(404).send(null);
 		}
 
-		// Add the search item to the search history
-		await addToSearchHistory(req.user, {
-			id: response.results[0].id,
-			image: response.results[0].poster_path,
-			title: response.results[0].name,
-			searchType: "tv",
+		await User.findByIdAndUpdate(req.user._id, {
+			$push: {
+				searchHistory: {
+					id: response.results[0].id,
+					image: response.results[0].poster_path,
+					title: response.results[0].name,
+					searchType: "tv",
+					createdAt: new Date(),
+				},
+			},
 		});
-
 		res.json({ success: true, content: response.results });
 	} catch (error) {
 		console.log("Error in searchTv controller: ", error.message);
@@ -99,23 +92,12 @@ export async function searchTv(req, res) {
 }
 
 export async function getSearchHistory(req, res) {
-  try {
-    if (!req.user || !req.user.userId) {
-      return res.status(401).json({ success: false, message: "User not authenticated" });
-    }
-
-    const user = await User.findById(req.user.userId);  // Fetch user from DB based on userId
-    if (!user) {
-      return res.status(404).json({ success: false, message: "User not found" });
-    }
-
-    res.status(200).json({ success: true, content: user.searchHistory || [] });
-  } catch (error) {
-    console.error("Error in getSearchHistory:", error.message);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
-  }
+	try {
+		res.status(200).json({ success: true, content: req.user.searchHistory });
+	} catch (error) {
+		res.status(500).json({ success: false, message: "Internal Server Error" });
+	}
 }
-
 
 export async function removeItemFromSearchHistory(req, res) {
 	let { id } = req.params;
@@ -123,7 +105,7 @@ export async function removeItemFromSearchHistory(req, res) {
 	id = parseInt(id);
 
 	try {
-		await User.findByIdAndUpdate(req.user, {
+		await User.findByIdAndUpdate(req.user._id, {
 			$pull: {
 				searchHistory: { id: id },
 			},

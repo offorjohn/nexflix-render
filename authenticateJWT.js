@@ -1,22 +1,48 @@
 import jwt from "jsonwebtoken";
+import { User } from "./user.model.js";  // Ensure you import the User model
 
-export const authenticateJWT = (req, res, next) => {
-  // Read token from cookies
-  const token = req.cookies["jwt-netflix"];
+export const authenticateJWT = async (req, res, next) => {
+  try {
+    // Read token from cookies
+    const token = req.cookies["jwt-netflix"];
 
-  // If no token is found, return unauthorized error
-  if (!token) {
-    return res.status(401).json({ success: false, message: "No token provided" });
-  }
-
-  // Verify the token
-  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-    if (err) {
-      return res.status(403).json({ success: false, message: "Failed to authenticate token" });
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized - No Token Provided",
+      });
     }
 
-    // Attach userId to req.user
-    req.user = { userId: decoded.userId };
-    next();  // Proceed to the next middleware or route handler
-  });
+    // Verify the token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    if (!decoded) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized - Invalid Token",
+      });
+    }
+
+    // Find user by ID
+    const user = await User.findById(decoded.userId).select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    // Attach the user object to the request
+    req.user = user;
+
+    // Proceed to the next middleware or route handler
+    next();
+  } catch (error) {
+    console.log("Error in authenticateJWT middleware: ", error.message);
+    res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
 };
