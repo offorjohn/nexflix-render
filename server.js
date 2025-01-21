@@ -8,6 +8,7 @@ import authRoutes from "./auth.route.js"; // Adjust path as necessary
 import movieRoutes from "./movie.route.js"; // Adjust path as necessary
 
 import tvRoutes from "./tv.route.js"; // Adjust path as necessary
+import {protectRoute} from "./protectRoute.js";
 import searchRoutes from "./search.route.js"; // Adjust path as necessary
 
 
@@ -43,8 +44,8 @@ app.use(express.json()); // will allow us to parse req.body
 
 // Use authRoutes for the /api/v1/auth path
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/movie", movieRoutes);
-app.use("/api/v1/tv", tvRoutes);
+app.use("/api/v1/movie", protectRoute, movieRoutes);
+app.use("/api/v1/tv", protectRoute, tvRoutes);
 app.use("/api/v1/search", searchRoutes);
 
 // Start server
