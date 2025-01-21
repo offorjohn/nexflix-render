@@ -1,9 +1,7 @@
 import { User } from "./user.model.js";
 import bcryptjs from "bcryptjs";
-
 import { generateTokenAndSetCookie } from "./generateToken.js";
 
-// Define your controller functions
  export async function signup(req, res) {
  	try {
 		const { email, password, username } = req.body;
@@ -34,6 +32,8 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
  			return res.status(400).json({ success: false, message: "Username already exists" });
  		}
 
+ 		const salt = await bcryptjs.genSalt(10);
+ 		const hashedPassword = await bcryptjs.hash(password, salt);
 
  		const PROFILE_PICS = ["/avatar1.png", "/avatar2.png", "/avatar3.png"];
 
@@ -41,7 +41,7 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
 
  		const newUser = new User({
 			email,
-		password: hashedPassword,
+			password: hashedPassword,
 			username,
  			image,
  		});
@@ -74,8 +74,6 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
 		if (!user) {
 			return res.status(404).json({ success: false, message: "Invalid credentials" });
 		}
-    
-    req.user = user;
 
 		const isPasswordCorrect = await bcryptjs.compare(password, user.password);
 
@@ -83,7 +81,7 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
 			return res.status(400).json({ success: false, message: "Invalid credentials" });
 	}
  		generateTokenAndSetCookie(user._id, res);
-      
+
 		res.status(200).json({
  			success: true,
  			user: {
@@ -95,7 +93,6 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
  		console.log("Error in login controller", error.message);
  		res.status(500).json({ success: false, message: "Internal server error" });
  	} }
-
 
  export async function logout(req, res) {
 	try {
@@ -110,10 +107,13 @@ import { generateTokenAndSetCookie } from "./generateToken.js";
  export async function authCheck(req, res) {
  	try {
  		console.log("req.user:", req.user);
-		res.status(200).json({ success: true, user: req.user });
+ 		res.status(200).json({ success: true, user: req.user });
  	} catch (error) {
  		console.log("Error in authCheck controller", error.message);
  		res.status(500).json({ success: false, message: "Internal server error" });
-	}
-}
+ 	}
+ }
+
+
+
 
