@@ -28,7 +28,7 @@ const DATABASE_URL = process.env.DATABASE_URL
 const corsOptions = {
 
   origin: "*",  // Allow all origins (for development purposes)", // Replace with your frontend domain or localhost for dev
-  credentials: true, // Allow cookies to be sent with requests
+  
   methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allow only specific HTTP methods
 };
 
