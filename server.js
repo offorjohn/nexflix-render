@@ -44,7 +44,7 @@ app.use(express.json()); // will allow us to parse req.body
 
 // Use authRoutes for the /api/v1/auth path
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/movie", protectRoute, movieRoutes);
+app.use("/api/v1/movie",  movieRoutes);
 app.use("/api/v1/tv", protectRoute, tvRoutes);
 app.use("/api/v1/search", searchRoutes);
 
