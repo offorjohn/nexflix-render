@@ -1,15 +1,26 @@
 import { fetchFromTMDB } from "./tmdb.service.js";
 
 export async function getTrendingMovie(req, res) {
-	try {
-		const data = await fetchFromTMDB("https://api.themoviedb.org/3/trending/movie/day?language=en-US");
-		const randomMovie = data.results[Math.floor(Math.random() * data.results?.length)];
+  try {
+    // Replace this with the actual Google Drive file ID
+    const googleDriveVideoId = "1_8lJX8zdg9ot5ONR4NA_EPbmLyNyWdGS";  
+    
+    // Generate the embeddable Google Drive link
+    const googleDriveVideoURL = `https://drive.google.com/uc?id=${googleDriveVideoId}&export=download`;
 
-		res.json({ success: true, content: randomMovie });
-	} catch (error) {
-		res.status(500).json({ success: false, message: "Internal Server Error" });
-	}
+    // Return the Google Drive video URL as the "trending movie"
+    res.json({
+      success: true,
+      content: {
+        title: "Trending Movie",
+        videoUrl: googleDriveVideoURL,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
 }
+
 
 export async function getMovieTrailers(req, res) {
 	const { id } = req.params;
